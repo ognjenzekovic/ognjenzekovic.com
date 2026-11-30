@@ -1,0 +1,38 @@
+# Builds the site and publishes it to GitHub Pages on every push to main.
+# Based on Astro's guide: https://docs.astro.build/en/guides/deploy/github/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Adds a "Run workflow" button in the Actions tab, to redeploy by hand.
+  workflow_dispatch:
+
+# What the workflow may do: read the code, publish to Pages, and prove
+# its identity to Pages (id-token) instead of using a stored secret.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      # Installs dependencies from package-lock.json, runs `astro build`,
+      # and uploads the dist/ folder for the next job.
+      - name: Install, build and upload the site
+        uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
