@@ -1,0 +1,29 @@
+# Private build brief: kept on this machine only, never pushed
+/CLAUDE.md
+/docs/CONTENT.md
+/docs/DESIGN.md
+
+# Astro build output and generated types
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+
+# Claude Code personal settings
+.claude/settings.local.json
