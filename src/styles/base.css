@@ -1,0 +1,125 @@
+/*
+  Base styles: a small reset, then how plain HTML elements look.
+  Component-specific styles live inside each .astro file.
+*/
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Page */
+html {
+  /* Stops iOS from enlarging text when the phone is turned sideways. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 600;
+  /* Avoids a single word left alone on the last line. */
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Links: blue, underlined in a lighter blue that turns solid on hover. */
+a {
+  color: var(--wing);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--wing) 40%, transparent);
+  text-underline-offset: 0.2em;
+  transition:
+    text-decoration-color 120ms ease,
+    text-decoration-thickness 120ms ease;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: var(--wing);
+  text-decoration-thickness: 2px;
+}
+
+/* Keyboard focus: a clear blue ring. Mouse clicks don't show it. */
+:focus-visible {
+  outline: 2px solid var(--wing);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--wing) 25%, transparent);
+}
+
+/* Dates and numbers line up when they use figures of equal width. */
+time,
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hidden until a keyboard user tabs to it: jumps straight to the content. */
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--sky);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* The single text column every page uses. On wide screens it sits a little
+   left of centre, like a page in a document. */
+.column {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+  margin-inline-start: max(0px, (100% - var(--measure)) * 0.4);
+}
+
+/* People who ask their system for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

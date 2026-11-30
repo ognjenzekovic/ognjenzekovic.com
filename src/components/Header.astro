@@ -1,0 +1,41 @@
+---
+// Name on the left (links home), text links on the right. Not sticky.
+// "Work" and "About" get added here once those sections exist.
+---
+
+<header class="column">
+  <a class="name" href="/">Ognjen Zeković</a>
+  <nav aria-label="Main">
+    <a href="/Ognjen_Zekovic_CV.pdf">CV (PDF)</a>
+  </nav>
+</header>
+
+<style>
+  /* Styles in an .astro file only apply to this component. */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.5rem;
+  }
+
+  .name {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration-color: transparent;
+  }
+
+  nav a {
+    text-decoration-color: transparent;
+  }
+
+  /* Show the underline only on hover or keyboard focus. */
+  .name:hover,
+  .name:focus-visible,
+  nav a:hover,
+  nav a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+</style>

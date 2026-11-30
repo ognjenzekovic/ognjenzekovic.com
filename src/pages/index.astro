@@ -1,0 +1,102 @@
+---
+// Home page. Every file in src/pages/ becomes a page: this one is "/".
+// For now: hero and contact. Selected work, experience, how I work and
+// outside work get added between them, section by section.
+import Base from '../layouts/Base.astro';
+
+const email = 'zekovicognjen753@gmail.com';
+
+// Structured data that tells search engines who this page is about.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ognjen Zeković',
+  jobTitle: 'Backend Engineer',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Novi Sad',
+    addressCountry: 'RS',
+  },
+  url: 'https://ognjenzekovic.com',
+  sameAs: ['https://github.com/ognjenzekovic', 'https://www.linkedin.com/in/ognjenzekovic'],
+};
+---
+
+<Base
+  title="Ognjen Zeković, backend engineer"
+  description="Backend engineer in Novi Sad, Serbia. Java and Spring Boot by choice, most recently PHP and Laravel on an insurance product, AI-first in how I work. Projects, experience and CV."
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+
+  <section class="hero" aria-labelledby="name">
+    <h1 id="name">Ognjen Zeković</h1>
+    <p class="lead">
+      I'm a backend engineer in Novi Sad, Serbia. I build the parts of a product that have to be
+      right, like quotes, policies and invoices, and I learn how the business works before I change
+      the code.
+    </p>
+    <p>Open to remote backend roles. Write to me at <a href={`mailto:${email}`}>{email}</a>.</p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <p>The quickest way to reach me is email.</p>
+    <p class="email"><a href={`mailto:${email}`}>{email}</a></p>
+    <ul class="links">
+      <li><a href="https://github.com/ognjenzekovic">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ognjenzekovic">LinkedIn</a></li>
+      <li><a href="/Ognjen_Zekovic_CV.pdf">CV (PDF)</a></li>
+    </ul>
+    <p class="where">
+      Novi Sad, Serbia (Central European Time). Happy to work with teams in other time zones.
+    </p>
+  </section>
+</Base>
+
+<style>
+  section + section {
+    margin-top: var(--section-gap);
+  }
+
+  .hero {
+    margin-top: clamp(2.5rem, 8vw, 5rem);
+  }
+
+  h1 {
+    font-size: var(--text-name);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  .lead {
+    margin-block: 1.5rem;
+    max-width: 34em;
+    font-size: var(--text-lead);
+  }
+
+  h2 + p {
+    margin-top: 0.75rem;
+  }
+
+  /* The email address is the main thing here, so it's as large as a heading.
+     Long addresses may break onto two lines on narrow phones. */
+  .email {
+    margin-block: 0.5rem 1rem;
+    font-size: var(--text-h2);
+    overflow-wrap: anywhere;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .where {
+    margin-top: 1rem;
+    color: var(--slate);
+  }
+</style>

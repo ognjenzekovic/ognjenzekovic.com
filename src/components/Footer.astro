@@ -1,0 +1,19 @@
+---
+// The year updates itself on every build.
+const year = new Date().getFullYear();
+---
+
+<footer class="column">
+  <!-- Kept on one line: Astro drops a line break between text and a tag. -->
+  <p>Built with Astro and Claude Code. <a href="https://github.com/ognjenzekovic/ognjenzekovic.com">Source on GitHub</a>.</p>
+  <p>© {year} Ognjen Zeković</p>
+</footer>
+
+<style>
+  footer {
+    margin-top: var(--section-gap);
+    padding-block: 2rem 3rem;
+    color: var(--slate);
+    font-size: var(--text-small);
+  }
+</style>
