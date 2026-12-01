@@ -1,0 +1,151 @@
+---
+const experience = [
+  {
+    when: 'May 2026 – present',
+    role: 'Backend Developer',
+    place: 'Ominimo, Novi Sad',
+    line: 'Car insurance for the Romanian market on bizHive, Ominimo’s in-house insurance platform. PHP, Laravel.',
+  },
+  {
+    when: 'May – Dec 2025',
+    role: 'Software Engineer',
+    place: 'MSB Metall System Bau, Subotica',
+    line: 'The only engineer on a 3D shelving configurator. Spring Boot, React, React Three Fiber, PostgreSQL.',
+  },
+  {
+    when: 'May 2025',
+    role: 'Software Engineering Intern',
+    place: 'TIAC, Novi Sad',
+    line: 'Two weeks; built a food-ordering web app end to end.',
+  },
+];
+
+const education = [
+  {
+    when: 'Nov 2025 – present',
+    role: 'MSc, High Performance Computing',
+    place: 'Faculty of Technical Sciences, University of Novi Sad',
+    line: 'Planned thesis: a distributed system that tracks plant growth across locations and devices. Expected graduation: July 2027.',
+  },
+  {
+    when: '2021 – 2025',
+    role: 'BSc, Computing and Automation',
+    place: 'Faculty of Technical Sciences, University of Novi Sad',
+    line: 'Thesis: an IoT variometer for paragliding.',
+  },
+];
+---
+
+<section class="cv wrap" aria-labelledby="cv-heading">
+  <h2 id="cv-heading" class="visually-hidden">Experience and education</h2>
+
+  <div class="cols">
+    <div>
+      <h3>Experience</h3>
+      <ol>
+        {
+          experience.map((e) => (
+            <li>
+              <p class="when nums">{e.when}</p>
+              <div>
+                <p class="role">{e.role}</p>
+                <p class="place">{e.place}</p>
+                <p class="line">{e.line}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="note">Recommendation letters from Ominimo’s CEO, team lead and business analyst are available on request.</p>
+    </div>
+
+    <div>
+      <h3>Education</h3>
+      <ol>
+        {
+          education.map((e) => (
+            <li>
+              <p class="when nums">{e.when}</p>
+              <div>
+                <p class="role">{e.role}</p>
+                <p class="place">{e.place}</p>
+                <p class="line">{e.line}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="note">
+        Certificates: Claude Code in Action, Anthropic, April 2026 (<a href="https://verify.skilljar.com/c/bci4qeikubyh">verify</a>); Claude 101, Anthropic.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cv {
+    padding-top: var(--section-gap);
+  }
+
+  .cols {
+    display: grid;
+    gap: 4rem clamp(2rem, 6vw, 6rem);
+  }
+
+  h3 {
+    font-size: var(--text-h2);
+    margin-bottom: 1.5rem;
+  }
+
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: 0.4rem 1.5rem;
+    padding-block: 1.4rem;
+    border-top: 1px solid var(--haze);
+  }
+
+  .when {
+    color: var(--slate);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .role {
+    font-weight: 700;
+  }
+
+  .place {
+    color: var(--slate);
+  }
+
+  .line {
+    margin-top: 0.4rem;
+  }
+
+  .note {
+    margin-top: 1rem;
+    color: var(--slate);
+    font-size: var(--text-small);
+  }
+
+  @media (min-width: 36em) {
+    li {
+      grid-template-columns: 9.5rem 1fr;
+    }
+
+    .when {
+      padding-top: 0.2rem;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

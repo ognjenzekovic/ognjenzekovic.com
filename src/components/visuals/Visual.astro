@@ -1,0 +1,66 @@
+---
+// The picture for each project: a photo, a screenshot, a diagram or a chart.
+import Lifecycle from './Lifecycle.astro';
+import Skills from './Skills.astro';
+import Shelving from './Shelving.astro';
+import Variometer from './Variometer.astro';
+import Invoice from './Invoice.astro';
+import Speedup from './Speedup.astro';
+
+interface Props {
+  kind: 'lifecycle' | 'skills' | 'shelving' | 'variometer' | 'invoice' | 'speedup';
+  size?: 'tile' | 'wide' | 'page';
+  eager?: boolean;
+}
+
+const { kind, size = 'tile', eager = false } = Astro.props;
+---
+
+<div class:list={['visual', size, kind]}>
+  {kind === 'lifecycle' && <Lifecycle />}
+  {kind === 'skills' && <Skills />}
+  {kind === 'shelving' && <Shelving />}
+  {kind === 'variometer' && <Variometer eager={eager} />}
+  {kind === 'invoice' && <Invoice />}
+  {kind === 'speedup' && <Speedup />}
+</div>
+
+<style>
+  .visual {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    background: var(--panel);
+    container-type: inline-size;
+    font-size: clamp(0.72rem, 2.9cqi, 1rem);
+    line-height: 1.3;
+  }
+
+  .wide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .page {
+    aspect-ratio: 16 / 9;
+    font-size: clamp(0.72rem, 2cqi, 1.05rem);
+  }
+
+  @media (min-width: 60em) {
+    .wide {
+      aspect-ratio: 16 / 10;
+      font-size: clamp(0.72rem, 2cqi, 1rem);
+    }
+  }
+
+  @media (max-width: 40em) {
+    .page {
+      aspect-ratio: 4 / 3;
+      font-size: clamp(0.72rem, 2.9cqi, 1rem);
+    }
+  }
+
+  .variometer {
+    background: #c9c4bd;
+  }
+</style>

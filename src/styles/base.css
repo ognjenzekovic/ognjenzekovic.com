@@ -1,9 +1,5 @@
-/*
-  Base styles: a small reset, then how plain HTML elements look.
-  Component-specific styles live inside each .astro file.
-*/
+/* Reset and plain HTML elements. Component styles live in each .astro file. */
 
-/* Reset */
 *,
 *::before,
 *::after {
@@ -15,17 +11,17 @@
 }
 
 img,
-svg {
+svg,
+picture {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-/* Page */
 html {
-  /* Stops iOS from enlarging text when the phone is turned sideways. */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -37,13 +33,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Headings */
 h1,
 h2,
 h3 {
-  line-height: 1.2;
-  font-weight: 600;
-  /* Avoids a single word left alone on the last line. */
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -55,68 +51,100 @@ h3 {
   font-size: var(--text-h3);
 }
 
-p {
+p,
+li {
   text-wrap: pretty;
 }
 
-/* Links: blue, underlined in a lighter blue that turns solid on hover. */
 a {
   color: var(--wing);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, var(--wing) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-underline-offset: 0.2em;
   transition:
-    text-decoration-color 120ms ease,
-    text-decoration-thickness 120ms ease;
+    text-decoration-color 140ms ease,
+    text-decoration-thickness 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
 }
 
 a:hover,
 a:focus-visible {
-  text-decoration-color: var(--wing);
+  text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
 }
 
-/* Keyboard focus: a clear blue ring. Mouse clicks don't show it. */
 :focus-visible {
   outline: 2px solid var(--wing);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--wing) 25%, transparent);
+  background: color-mix(in srgb, var(--wing) 28%, transparent);
 }
 
-/* Dates and numbers line up when they use figures of equal width. */
 time,
 .nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Hidden until a keyboard user tabs to it: jumps straight to the content. */
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip-link {
   position: absolute;
+  z-index: 10;
   left: var(--gutter);
   top: -100%;
-  padding: 0.5rem 0.75rem;
-  background: var(--sky);
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--sky);
 }
 
 .skip-link:focus {
   top: 0.75rem;
 }
 
-/* The single text column every page uses. On wide screens it sits a little
-   left of centre, like a page in a document. */
-.column {
-  max-width: calc(var(--measure) + 2 * var(--gutter));
-  padding-inline: var(--gutter);
-  margin-inline-start: max(0px, (100% - var(--measure)) * 0.4);
+/* Section heading row used across the home page */
+.section-head {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 
-/* People who ask their system for less motion get none. */
+.section-head p {
+  max-width: 34rem;
+  color: var(--slate);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+@media (min-width: 60em) {
+  .section-head {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

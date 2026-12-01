@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import Visual from '../components/visuals/Visual.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'>;
+}
+
+const { project, next } = Astro.props;
+const p = project.data;
+
+const facts = [
+  { term: 'Context', value: p.context },
+  { term: 'Role', value: p.role },
+  { term: 'When', value: p.period },
+  { term: 'Team', value: p.team },
+  { term: 'Stack', value: p.stack.join(', ') },
+].filter((f) => f.value);
+---
+
+<Base title={`${p.title}, Ognjen Zeković`} description={p.summary}>
+  <article class="project">
+    <header class="intro wrap">
+      <a class="back" href="/#work">All work</a>
+      <p class="context">{p.listContext}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+    </header>
+
+    <div class="wrap visual">
+      <Visual kind={p.visual} size="page" eager />
+    </div>
+
+    <div class="wrap columns">
+      <dl class="facts">
+        {
+          facts.map((f) => (
+            <div>
+              <dt>{f.term}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
+        {
+          p.links && (
+            <div>
+              <dt>Links</dt>
+              <dd>
+                {p.links.map((l) => (
+                  <a href={l.href}>{l.label}</a>
+                ))}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+
+      <div class="body">
+        <slot />
+      </div>
+    </div>
+
+    {
+      p.gallery && (
+        <div class="wrap gallery">
+          {p.gallery.map((g) => (
+            <figure>
+              <Image src={g.src} alt={g.alt} widths={[600, 1000, 1400]} sizes="(min-width: 60em) 600px, 100vw" />
+              {g.caption && <figcaption>{g.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )
+    }
+
+    <nav class="wrap next" aria-label="Next project">
+      <a href={`/work/${next.id}/`}>
+        <span class="small">Next project</span>
+        <span class="title">{next.data.title}</span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .intro {
+    padding-top: clamp(2.5rem, 7vw, 5.5rem);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+  }
+
+  .context {
+    color: var(--slate);
+    font-weight: 600;
+  }
+
+  h1 {
+    max-width: 14em;
+    margin-top: 0.75rem;
+    font-size: clamp(3rem, 1.4rem + 6vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    color: var(--slate);
+    font-size: var(--text-lead);
+    line-height: 1.45;
+  }
+
+  .visual {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .columns {
+    display: grid;
+    gap: 3rem clamp(3rem, 7vw, 7rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .facts {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .facts div {
+    display: grid;
+    gap: 0.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--haze);
+  }
+
+  dt {
+    color: var(--slate);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dd a + a {
+    margin-left: 1rem;
+  }
+
+  .body {
+    max-width: var(--measure);
+  }
+
+  .body :global(h2) {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  }
+
+  .body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .body :global(p + p) {
+    margin-top: 1rem;
+  }
+
+  .body :global(ul) {
+    display: grid;
+    gap: 0.9rem;
+    padding-left: 1.2rem;
+  }
+
+  .body :global(li::marker) {
+    color: var(--wing);
+  }
+
+  .gallery {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .gallery img {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--haze);
+  }
+
+  .gallery figcaption {
+    margin-top: 0.75rem;
+    color: var(--slate);
+    font-size: var(--text-small);
+  }
+
+  .next {
+    margin-top: clamp(4rem, 8vw, 7rem);
+  }
+
+  .next a {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--haze);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .next .small {
+    color: var(--slate);
+    font-weight: 600;
+  }
+
+  .next .title {
+    font-family: var(--serif);
+    font-size: var(--text-h2);
+    line-height: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.12em;
+    transition: text-decoration-color 140ms ease;
+  }
+
+  .next a:hover .title,
+  .next a:focus-visible .title {
+    text-decoration-color: currentColor;
+  }
+
+  @media (min-width: 60em) {
+    .columns {
+      grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.2fr);
+    }
+
+    .facts {
+      position: sticky;
+      top: 2rem;
+    }
+
+    .gallery {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

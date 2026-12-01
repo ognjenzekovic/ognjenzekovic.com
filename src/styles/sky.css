@@ -1,0 +1,76 @@
+/*
+  The home page sky. A small script in <head> works out where the sun is over
+  Novi Sad right now and sets data-phase on <html> to day, dawn, dusk or night.
+  Each phase has its own colours, in a light and a dark version.
+*/
+
+:root {
+  --sky-h: clamp(40rem, 100svh, 62rem);
+
+  --s1: #8dbbe6;
+  --s2: #b9d5ef;
+  --s3: #dfeaf4;
+  --hero-ink: #102030;
+  --hero-soft: #263a4c;
+  --hero-on: #ffffff;
+  --veil: rgba(150, 162, 174, 0.5);
+}
+
+[data-phase='dawn'] {
+  --s1: #93a9d6;
+  --s2: #dcbfd0;
+  --s3: #f5d8be;
+  --hero-soft: #3b3a4c;
+}
+
+[data-phase='dusk'] {
+  --s1: #7a92c6;
+  --s2: #d4a6b4;
+  --s3: #f0c29d;
+  --hero-soft: #3a3446;
+}
+
+[data-phase='night'] {
+  --s1: #03080f;
+  --s2: #081424;
+  --s3: #13243a;
+  --hero-ink: #eef3f8;
+  --hero-soft: #b6c3d1;
+  --hero-on: #081424;
+  --veil: rgba(22, 28, 36, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --s1: #0c2a50;
+    --s2: #174273;
+    --s3: #22588e;
+    --hero-ink: #f1f5f9;
+    --hero-soft: #c4d2df;
+    --hero-on: #0c2a50;
+    --veil: rgba(28, 36, 46, 0.55);
+  }
+
+  [data-phase='dawn'] {
+    --s1: #18213f;
+    --s2: #463860;
+    --s3: #8a5a62;
+    --hero-soft: #d8cdd6;
+    --hero-on: #18213f;
+  }
+
+  [data-phase='dusk'] {
+    --s1: #121a37;
+    --s2: #402d57;
+    --s3: #875250;
+    --hero-soft: #d9ccd3;
+    --hero-on: #121a37;
+  }
+
+  [data-phase='night'] {
+    --s1: #02060c;
+    --s2: #060f1c;
+    --s3: #0f1d30;
+    --hero-on: #060f1c;
+  }
+}

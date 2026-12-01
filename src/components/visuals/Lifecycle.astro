@@ -1,0 +1,111 @@
+---
+// The policy lifecycle drawn as a rising line, like a climb.
+const stages = [
+  { label: 'Quote', x: 8, y: 80, align: 'start' },
+  { label: 'Offer', x: 24.5, y: 70 },
+  { label: 'Policy', x: 41, y: 58.5 },
+  { label: 'Changes', x: 58, y: 47 },
+  { label: 'Claims and refunds', x: 75, y: 35.5 },
+  { label: 'End of policy', x: 92, y: 23, align: 'end' },
+];
+
+let d = `M 0 86 C 4 86, 4 ${stages[0].y}, ${stages[0].x} ${stages[0].y}`;
+for (let i = 1; i < stages.length; i++) {
+  const a = stages[i - 1];
+  const b = stages[i];
+  const mx = (a.x + b.x) / 2;
+  d += ` C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`;
+}
+---
+
+<figure class="lifecycle">
+  <figcaption>The policy lifecycle, from the first quote to the end of a policy</figcaption>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d={d}></path>
+  </svg>
+  <ol>
+    {
+      stages.map((s) => (
+        <li class={s.align ?? ''} style={`left: ${s.x}%; top: ${s.y}%`}>
+          <span>{s.label}</span>
+        </li>
+      ))
+    }
+  </ol>
+</figure>
+
+<style>
+  .lifecycle {
+    position: absolute;
+    inset: 0;
+  }
+
+  figcaption {
+    position: absolute;
+    top: 1.1em;
+    left: 1.25em;
+    right: 1.25em;
+    color: var(--slate);
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--wing);
+    stroke-width: 2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    width: 0.8em;
+    height: 0.8em;
+    border: 2px solid var(--wing);
+    border-radius: 50%;
+    background: var(--panel);
+    transform: translate(-50%, -50%);
+  }
+
+  li:last-child::before {
+    background: var(--wing);
+  }
+
+  span {
+    position: absolute;
+    bottom: 0.85em;
+    left: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .start span {
+    transform: translateX(-0.5em);
+  }
+
+  .end span {
+    transform: translateX(calc(-100% + 0.5em));
+  }
+</style>

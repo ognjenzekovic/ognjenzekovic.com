@@ -1,0 +1,80 @@
+---
+import '../styles/sky.css';
+
+// Background of the home page hero: a gradient in the colours of the current
+// sky over Novi Sad, with stars at night. The stars are placed once at build
+// time with a fixed seed, so every build draws the same sky.
+let seed = 11;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 140 }, () => ({
+  x: (random() * 1600).toFixed(1),
+  y: (Math.pow(random(), 1.5) * 900).toFixed(1),
+  r: (0.4 + Math.pow(random(), 3) * 1.6).toFixed(2),
+  o: (0.3 + random() * 0.65).toFixed(2),
+}));
+---
+
+<div class="sky" aria-hidden="true">
+  <svg class="stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    {stars.map((s) => <circle cx={s.x} cy={s.y} r={s.r} opacity={s.o} />)}
+  </svg>
+</div>
+
+<script is:inline>
+  // Where is the sun over Novi Sad right now? A standard approximation of the
+  // sun's height above the horizon, accurate to well under a degree.
+  (function () {
+    var lat = 45.2671, lon = 19.8335, rad = Math.PI / 180;
+    var d = Date.now() / 864e5 - 10957.5; // days since 1 Jan 2000, 12:00 UTC
+    var g = (357.529 + 0.98560028 * d) * rad;
+    var L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
+    var e = (23.439 - 0.00000036 * d) * rad;
+    var ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+    var dec = Math.asin(Math.sin(e) * Math.sin(L));
+    var ha = ((280.46061837 + 360.98564736629 * d + lon) * rad - ra) % (2 * Math.PI);
+    if (ha > Math.PI) ha -= 2 * Math.PI;
+    if (ha < -Math.PI) ha += 2 * Math.PI;
+    var alt = Math.asin(Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(ha)) / rad;
+    document.documentElement.dataset.phase = alt > 8 ? 'day' : alt < -6 ? 'night' : ha < 0 ? 'dawn' : 'dusk';
+  })();
+</script>
+
+<style>
+  .sky {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--sky-h);
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 58%, var(--s3) 100%);
+  }
+
+  /* A grey veil when it's overcast */
+  .sky::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--veil);
+    opacity: 0;
+  }
+
+  :global([data-overcast]) .sky::after {
+    opacity: 1;
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+    opacity: 0;
+  }
+
+  :global([data-phase='night']) .stars {
+    opacity: 1;
+  }
+
+  :global([data-phase='night'][data-overcast]) .stars {
+    opacity: 0.12;
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+const principles = [
+  {
+    title: 'I learn the system before I change it.',
+    text: "At Ominimo I mapped the whole policy lifecycle, from the first quote to the end of a policy, before writing code for it. That's how I end up fixing causes instead of symptoms.",
+  },
+  {
+    title: 'I take an area and leave it easy to pick up.',
+    text: 'I owned the partner-portal quotation journey end to end and planned its follow-up work. My tickets come with the commands to test them and the deploy steps, and I dev-tested more than 30 tickets for five colleagues.',
+  },
+  {
+    title: 'I work AI-first.',
+    text: "Claude Code writes much of my code; I decide what gets built, how it fits the system, and whether it's right. I also write Claude skills so the whole team benefits, not only developers.",
+  },
+];
+---
+
+<section id="about" class="about wrap" aria-labelledby="about-heading">
+  <h2 id="about-heading" class="visually-hidden">About me</h2>
+  <p class="statement">
+    I'm happiest when I own a part of a system end to end, and I do my best work when I care about
+    what the software is for.
+  </p>
+
+  <h3 class="label">How I work</h3>
+  <ol class="principles">
+    {
+      principles.map((p) => (
+        <li>
+          <h4>{p.title}</h4>
+          <p>{p.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <figure class="quote">
+    <blockquote>
+      <p>“A capable backend developer who takes ownership and leaves code that others can build on.”</p>
+    </blockquote>
+    <figcaption>My team lead at Ominimo, from a recommendation letter</figcaption>
+  </figure>
+</section>
+
+<style>
+  .about {
+    padding-top: var(--section-gap);
+  }
+
+  .statement {
+    max-width: 22em;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 1.3rem + 3.4vw, 4.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .label {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    font-family: var(--font);
+    font-size: var(--text-small);
+    font-weight: 700;
+    color: var(--slate);
+  }
+
+  .principles {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+    margin-top: 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .principles li {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--haze);
+  }
+
+
+  h4 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .principles p {
+    color: var(--slate);
+  }
+
+  .quote {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(4rem, 8vw, 7rem);
+    padding: clamp(2rem, 5vw, 4rem);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  blockquote p {
+    max-width: 24em;
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3.2rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  figcaption {
+    color: var(--slate);
+  }
+
+  @media (min-width: 60em) {
+    .principles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

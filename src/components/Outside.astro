@@ -1,0 +1,84 @@
+---
+const rhythm = [
+  { when: 'Every day', what: 'I read about space: how the universe works, its elements, and how life evolved.' },
+  { when: 'Every week', what: 'I harvest the microgreens I grow at home.' },
+  { when: 'In the air', what: 'I fly paragliders. I built my own variometer and took it on a real flight.' },
+  { when: 'Next', what: 'My master’s thesis: a distributed system that tracks plant growth across places and devices.' },
+];
+---
+
+<section class="outside wrap" aria-labelledby="outside-heading">
+  <div class="section-head">
+    <h2 id="outside-heading">Outside work</h2>
+    <p>
+      Most of what I’m curious about comes down to watching how natural systems behave: the weather,
+      plants, bees and ants, and the universe.
+    </p>
+  </div>
+
+  <dl class="rhythm">
+    {
+      rhythm.map((r) => (
+        <div>
+          <dt>{r.when}</dt>
+          <dd>{r.what}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <p class="more">
+    I also hike, ski, run, scuba dive and parachute, and I photograph everything from the night sky
+    to the very small. At work it turns into the same habit: watch how the system behaves, then
+    change it.
+  </p>
+</section>
+
+<style>
+  .outside {
+    padding-top: var(--section-gap);
+  }
+
+  .rhythm {
+    display: grid;
+    gap: 0 clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .rhythm div {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--haze);
+  }
+
+  dt {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+    line-height: 1;
+    color: var(--wing);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .more {
+    max-width: 40rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    font-size: var(--text-lead);
+    line-height: 1.45;
+  }
+
+  @media (min-width: 40em) {
+    .rhythm {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 70em) {
+    .rhythm {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
