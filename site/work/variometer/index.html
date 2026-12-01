@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paragliding variometer, Ognjen Zeković</title>
+  <meta name="description" content="My bachelor thesis: a paragliding variometer on a Raspberry Pi 5 that streams climb and sink rate live to a Flutter app and a web page.">
+  <link rel="canonical" href="https://ognjenzekovic.com/work/variometer/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ognjen Zeković">
+  <meta property="og:title" content="Paragliding variometer, Ognjen Zeković">
+  <meta property="og:description" content="My bachelor thesis: a paragliding variometer on a Raspberry Pi 5 that streams climb and sink rate live to a Flutter app and a web page.">
+  <meta property="og:url" content="https://ognjenzekovic.com/work/variometer/">
+  <meta property="og:image" content="https://ognjenzekovic.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ognjen Zeković, backend engineer in Novi Sad, Serbia">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Ognjen Zeković</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#work">Work</a>
+        <a class="nav-wide" href="/#experience">Experience</a>
+        <a href="/#about">About</a>
+        <a class="nav-wide" href="/#contact">Contact</a>
+        <a class="nav-cv" href="/Ognjen_Zekovic_CV.pdf">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <a class="back" href="/#work"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg> All work</a>
+
+    <article>
+      <header class="case-head">
+        <p class="label">Bachelor thesis · 2025</p>
+        <h1>Paragliding variometer</h1>
+        <p class="lead">A climb-and-sink instrument on a Raspberry Pi 5 that streams live to a web and mobile app. I built all of it and took it on a real flight.</p>
+      </header>
+
+      <figure class="case-hero fig-panel">
+        <div class="pair">
+          <img src="/img/variometer-device-700.webp" srcset="/img/variometer-device-700.webp 700w, /img/variometer-device-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 480px" width="700" height="789" alt="The prototype: a Raspberry Pi 5 in a white case, wired to a breadboard with a buzzer and to a small BMP390 pressure sensor board." fetchpriority="high">
+          <img class="phone-shot" src="/img/variometer-app-live-360.webp" srcset="/img/variometer-app-live-360.webp 360w, /img/variometer-app-live-720.webp 720w" sizes="(max-width: 760px) 30vw, 240px" width="360" height="800" alt="The phone app connected to the Pi and recording: climb rate +0.5 m/s, altitude 23 m, pressure 1010.5 hPa, temperature 26 °C.">
+        </div>
+        <figcaption>The prototype, and the app recording a climb of 0.5 m/s.</figcaption>
+      </figure>
+
+      <div class="case-body">
+        <aside class="case-facts" aria-label="Project facts">
+          <dl>
+            <div><dt class="label">Context</dt><dd>Bachelor thesis, Faculty of Technical Sciences, Novi Sad</dd></div>
+            <div><dt class="label">Role</dt><dd>Designed and built all of it alone: hardware, backend, web and mobile app</dd></div>
+            <div><dt class="label">When</dt><dd>2025</dd></div>
+            <div><dt class="label">Stack</dt><dd>Python, Flutter, Raspberry Pi 5, BMP390 sensor, WebSocket, REST</dd></div>
+            <div><dt class="label">Links</dt><dd><a href="https://github.com/ognjenzekovic/variometar">Source on GitHub <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></dd></div>
+          </dl>
+        </aside>
+        <div class="prose">
+          <h2>What it is</h2>
+          <p>A variometer tells a paraglider pilot whether they’re climbing or sinking. That’s how you find thermals, the rising air that keeps you flying. I’m a paragliding pilot, so for my bachelor thesis I built one.</p>
+
+          <h2>How it works</h2>
+          <p>A BMP390 barometric pressure sensor sits on a Raspberry Pi 5. The Pi runs its own Wi-Fi hotspot, so it works in the field with no internet. It turns pressure readings into a climb or sink rate, smoothed over the last few readings, and streams the values live over WebSocket.</p>
+          <figure class="fig fig-panel">
+            <ol class="flow flow-v">
+              <li><b>Pressure sensor</b><span>A BMP390 reads the air pressure.</span></li>
+              <li><b>Raspberry Pi 5</b><span>Smooths the readings, works out the climb rate, drives the buzzer and records the flight.</span></li>
+              <li><b>Its own Wi-Fi hotspot</b><span>No internet needed in the field.</span></li>
+              <li><b>WebSocket</b><span>Streams the values live.</span></li>
+              <li><b>Phone app and web page</b><span>A Flutter app for Android and iOS, and a web interface.</span></li>
+            </ol>
+            <figcaption>From the sensor to the pilot’s phone.</figcaption>
+          </figure>
+          <p>A buzzer beeps like a real variometer: a higher tone the stronger the climb, a low tone when sinking, silence in between. The Pi saves each flight’s statistics (highest and lowest altitude, strongest climb and sink, duration) and offers a REST API to list and delete flights.</p>
+
+          <h2>The app</h2>
+          <div class="phones two">
+            <figure>
+              <img src="/img/variometer-app-idle-360.webp" srcset="/img/variometer-app-idle-360.webp 360w, /img/variometer-app-idle-720.webp 720w" sizes="(max-width: 760px) 45vw, 240px" width="360" height="800" alt="The live view before connecting: a red banner says there is no connection to 192.168.4.1, and every value reads zero." loading="lazy" decoding="async">
+              <figcaption>Before connecting: the app waits for the Pi at 192.168.4.1.</figcaption>
+            </figure>
+            <figure>
+              <img src="/img/variometer-app-flights-360.webp" srcset="/img/variometer-app-flights-360.webp 360w, /img/variometer-app-flights-720.webp 720w" sizes="(max-width: 760px) 45vw, 240px" width="360" height="800" alt="The list of recorded flights by date and time, with a dialog asking whether to delete one." loading="lazy" decoding="async">
+              <figcaption>Recorded flights, with the dialog for deleting one.</figcaption>
+            </figure>
+          </div>
+          <p class="note">The app is in Serbian. “Brzina penjanja/spuštanja” means climb/sink rate.</p>
+
+          <h2>In the air</h2>
+          <p>I took it on a real flight. The prototype was bulky and heavy, but it worked well.</p>
+
+          <h2>What’s next</h2>
+          <p>An idea I’d like to try: a version as a Garmin watch app.</p>
+        </div>
+      </div>
+    </article>
+
+    <nav class="case-next" aria-label="Next project">
+      <a href="/work/invoice-platform/">
+        <span class="label">Next project</span>
+        <span class="title">Cloud-native invoice platform <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+    </nav>
+  </main>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="label">Contact</p>
+      <h2 id="contact-title">The quickest way to reach me is email.</h2>
+      <a class="contact-email" href="mailto:zekovicognjen753@gmail.com">zekovicognjen753@gmail.com</a>
+      <ul class="contact-links">
+        <li><a href="https://github.com/ognjenzekovic">GitHub <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/ognjenzekovic">LinkedIn <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li>
+        <li><a href="/Ognjen_Zekovic_CV.pdf">CV (PDF) <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+      </ul>
+      <p class="tz">Novi Sad, Serbia (Central European Time). Happy to work with teams in other time zones.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="inner">
+        <span>© 2026 Ognjen Zeković</span>
+        <a href="https://github.com/ognjenzekovic/ognjenzekovic.com">Source on GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
