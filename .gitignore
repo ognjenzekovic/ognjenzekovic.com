@@ -1,7 +1,6 @@
 # Private build brief: kept on this machine only, never pushed
 /CLAUDE.md
-/docs/CONTENT.md
-/docs/DESIGN.md
+/docs/
 
 # Astro build output and generated types
 dist/
