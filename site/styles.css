@@ -701,19 +701,20 @@ a:hover { color: var(--accent); }
 .contact { margin-top: var(--gap); padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 64px); background: var(--ink); color: color-mix(in srgb, var(--bg) 78%, var(--ink)); }
 .contact .label { color: color-mix(in srgb, var(--bg) 62%, var(--ink)); }
 .contact h2 { margin: 18px 0 28px; color: var(--bg); font-size: clamp(2rem, 4.4vw, 3.5rem); max-width: 18ch; }
+/* The address is plain text, so it works without an email app: one click selects all of it, ready to copy. */
 .contact-email {
-  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  -webkit-user-select: all;
+  user-select: all;
   font-family: var(--serif);
   font-size: clamp(1.6rem, 5.6vw, 4.5rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--bg);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.16em;
   overflow-wrap: anywhere;
 }
-.contact-email:hover { color: color-mix(in srgb, var(--accent) 55%, var(--bg)); }
 .contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 .contact-links a {
   display: inline-flex;
@@ -791,6 +792,16 @@ a:hover { color: var(--accent); }
   .site-nav .nav-cv { margin-left: 4px; padding: 8px 12px; }
   .actions .arrow-link { margin-left: 4px; }
   .snapshot div { grid-template-columns: 5.25rem minmax(0, 1fr); }
+}
+
+/* Very narrow phones: a tighter menu, and the email address on one line. */
+@media (max-width: 359px) {
+  .site-header .wrap { gap: 8px; }
+  .brand { font-size: 1.05rem; }
+  .site-nav { gap: 2px; }
+  .site-nav a { padding: 8px 5px; }
+  .site-nav .nav-cv { padding: 8px 10px; }
+  .contact-email { font-size: 1.375rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
