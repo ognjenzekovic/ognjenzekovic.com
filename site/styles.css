@@ -735,11 +735,11 @@ a:hover { color: var(--accent); }
 .site-footer a { color: inherit; }
 .site-footer a:hover { color: var(--bg); }
 
-/* 404: the footer sits at the bottom of the screen even though the page is short. */
+/* 404: the page is short, so "main" stretches to push the contact block and footer to the bottom of the screen. */
 .page-404 { min-height: 100vh; display: flex; flex-direction: column; }
 .page-404 main { flex: 1; }
-.page-404 .site-footer .inner { border-top: 0; }
-.notfound { min-height: 60vh; padding-top: clamp(56px, 10vw, 140px); padding-bottom: var(--gap); }
+.page-404 .contact { margin-top: 0; }
+.notfound { padding-top: clamp(56px, 10vw, 140px); padding-bottom: var(--gap); }
 .notfound h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: 0.95; letter-spacing: -0.03em; margin: 16px 0 24px; }
 
 
