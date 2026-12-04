@@ -52,7 +52,8 @@
       </header>
 
       <figure class="case-hero fig-panel">
-        <div class="scroll-x">
+        <!-- tabindex lets keyboard users focus the diagram and scroll it sideways on phones. -->
+        <div class="scroll-x" tabindex="0" role="region" aria-label="Architecture diagram">
 <svg viewBox="0 0 566 470" role="img" aria-label="Architecture: inside Azure Kubernetes Service, the React front end sends orders to the order service, which checks stock with the catalog service; both use PostgreSQL. The order service puts a message on Azure Queue Storage; the invoice worker on Container Apps polls it and stores the PDF in Blob Storage.">
                 <defs>
                   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="svg-arrowhead" d="M0 0 10 5 0 10z"/></marker>
